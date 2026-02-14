@@ -1,11 +1,26 @@
-const stats = [
-  { title: "Inventory Items", value: "1280" },
-  { title: "Pending Payments", value: "₹24k" },
-  { title: "Active Staff", value: "12" },
-  { title: "Risk Score", value: "Medium" },
-];
+import { useEffect, useState } from "react";
+import { getAlerts } from "../../services/api";
 
 export default function StatsCards() {
+  const [stats, setStats] = useState([]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const alerts = await getAlerts();
+
+      const critical = alerts.filter(a => a.level === "CRITICAL").length;
+
+      setStats([
+        { title: "Inventory Items", value: alerts.length },
+        { title: "Critical Alerts", value: critical },
+        { title: "Safe Items", value: alerts.length - critical },
+        { title: "Risk Score", value: critical > 0 ? "High" : "Low" }
+      ]);
+    };
+
+    fetchData();
+  }, []);
+
   return (
     <div className="grid md:grid-cols-4 gap-4">
       {stats.map((s) => (

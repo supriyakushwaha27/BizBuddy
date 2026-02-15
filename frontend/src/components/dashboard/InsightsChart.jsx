@@ -15,13 +15,13 @@ import {
 export default function InsightsCharts({ inventory = [], stats }) {
   if (!stats) return null;
 
-  // ---------- INVENTORY DATA ----------
+  //INVENTORY DATA
   const inventoryData = inventory.map((item) => ({
     name: item.itemName || item.Item || "Item",
     stock: Number(item.currentStock || item.Quantity || 0),
   }));
 
-  // ---------- STAFF DATA ----------
+  //STAFF DATA
   const staffData = [
     { name: "Active", value: stats.activeStaff || 0 },
     {
@@ -34,7 +34,6 @@ export default function InsightsCharts({ inventory = [], stats }) {
 
   return (
     <div className="grid md:grid-cols-2 gap-6">
-
       {/* INVENTORY BAR CHART */}
       <div className="card-ui p-6">
         <h3 className="font-semibold mb-4">📦 Inventory Stock Levels</h3>
@@ -50,11 +49,7 @@ export default function InsightsCharts({ inventory = [], stats }) {
               <YAxis stroke="#94a3b8" />
               <Tooltip cursor={{ fill: "transparent" }} />
 
-              <Bar
-                dataKey="stock"
-                fill="#5b8cff"
-                radius={[8, 8, 0, 0]}
-              />
+              <Bar dataKey="stock" fill="#5b8cff" radius={[8, 8, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -87,7 +82,6 @@ export default function InsightsCharts({ inventory = [], stats }) {
           </ResponsiveContainer>
         </div>
       </div>
-
     </div>
   );
 }

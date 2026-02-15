@@ -7,19 +7,19 @@ const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: {
     user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS, // app password
+    pass: process.env.EMAIL_PASS,
   },
 });
 
 export async function sendRiskEmail(userEmail, summary) {
   try {
     console.log("EMAIL_USER =", process.env.EMAIL_USER);
-console.log("EMAIL_PASS =", process.env.EMAIL_PASS);
+    console.log("EMAIL_PASS =", process.env.EMAIL_PASS);
 
     const mailOptions = {
       from: process.env.EMAIL_USER,
       to: userEmail,
-      subject: "⚠️ BizBuddy Risk Alert",
+      subject: "BizBuddy Risk Alert",
       html: `
         <h2>BizBuddy Risk Summary</h2>
 
@@ -29,7 +29,7 @@ console.log("EMAIL_PASS =", process.env.EMAIL_PASS);
 
         <h3>Alerts</h3>
         <ul>
-          ${summary.alerts.map(a => `<li>${a.message}</li>`).join("")}
+          ${summary.alerts.map((a) => `<li>${a.message}</li>`).join("")}
         </ul>
 
         <p style="color:gray">
@@ -40,7 +40,7 @@ console.log("EMAIL_PASS =", process.env.EMAIL_PASS);
 
     await transporter.sendMail(mailOptions);
 
-    console.log("📧 Risk email sent");
+    console.log("Risk email sent");
   } catch (err) {
     console.error("Email failed:", err.message);
   }

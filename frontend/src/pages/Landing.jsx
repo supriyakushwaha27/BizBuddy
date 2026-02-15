@@ -48,29 +48,32 @@ export default function Landing() {
 
   return (
     <div className="bg-[#030712] text-white overflow-x-hidden">
-
-      {/* ================= NAVBAR ================= */}
+      {/* NAVBAR */}
       <header className="fixed top-0 w-full z-50 bg-black/20 backdrop-blur border-b border-white/10">
         <div className="h-20 w-full px-8 flex items-center justify-between">
           <h1 className="text-2xl font-bold">BizBuddy</h1>
 
           <div className="flex gap-3">
-            <Link to="/signin" className="px-5 py-2 border border-white/20 rounded-lg hover:bg-white/10">
+            <Link
+              to="/signin"
+              className="px-5 py-2 border border-white/20 rounded-lg hover:bg-white/10"
+            >
               Sign In
             </Link>
-            <Link to="/signup" className="px-5 py-2 bg-blue-600 rounded-lg hover:bg-blue-500">
+            <Link
+              to="/signup"
+              className="px-5 py-2 bg-blue-600 rounded-lg hover:bg-blue-500"
+            >
               Get Started
             </Link>
           </div>
         </div>
       </header>
 
-      {/* ================= HERO ================= */}
+      {/* HERO */}
       <section className="relative w-screen min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 overflow-hidden">
-
         {/* MOVING 3D BACKGROUND */}
         <div className="absolute inset-0 pointer-events-none">
-
           <div className="absolute w-[900px] h-[900px] bg-blue-500/25 blur-[180px] rounded-full top-[-260px] left-1/2 -translate-x-1/2" />
 
           <div
@@ -103,8 +106,9 @@ export default function Landing() {
           </h1>
 
           <p className="text-slate-300 mt-6 text-base md:text-lg">
-            BizBuddy continuously monitors inventory, payments, and staff activity,
-            detects risks early, and gives AI-powered recommendations so you act before problems happen.
+            BizBuddy continuously monitors inventory, payments, and staff
+            activity, detects risks early, and gives AI-powered recommendations
+            so you act before problems happen.
           </p>
 
           <div className="flex gap-4 justify-center mt-8">
@@ -143,7 +147,7 @@ export default function Landing() {
         `}</style>
       </section>
 
-      {/* ================= HOW IT WORKS ================= */}
+      {/*  HOW IT WORKS */}
       <section className="py-24 px-6 w-full max-w-6xl mx-auto">
         <h2 className="text-3xl font-bold text-center mb-16">
           How BizBuddy Turns Data Into Decisions
@@ -178,7 +182,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ================= FEATURES ================= */}
+      {/* FEATURES  */}
       <section className="py-24 px-6 max-w-6xl mx-auto">
         <h2 className="text-3xl font-bold text-center mb-14">
           Built for Small Business Operations
@@ -207,7 +211,6 @@ export default function Landing() {
           ))}
         </div>
       </section>
-
     </div>
   );
 }

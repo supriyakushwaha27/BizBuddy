@@ -12,7 +12,7 @@ export default function AppRoutes() {
     <BrowserRouter>
       <Routes>
 
-        {/* ⭐ NEW LANDING PAGE */}
+        {/* LANDING PAGE */}
         <Route path="/" element={<Landing />} />
 
         {/* AUTH */}

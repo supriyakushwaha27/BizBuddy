@@ -23,7 +23,7 @@ export default function Signup() {
     } catch {
       alert("Signup failed");
     }
-  };
+  }; 
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#050b1d] to-[#0b1c3b] px-4">

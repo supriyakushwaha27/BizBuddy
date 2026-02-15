@@ -3,14 +3,14 @@ import { createContext, useContext, useState, useEffect } from "react";
 const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
-  // ⭐ load token from localStorage on refresh
+  // load token from localStorage on refresh
   const [token, setToken] = useState(
     localStorage.getItem("token") || null
   );
 
   // LOGIN
   const login = (newToken) => {
-    localStorage.setItem("token", newToken); // ⭐ IMPORTANT
+    localStorage.setItem("token", newToken); 
     setToken(newToken);
   };
 

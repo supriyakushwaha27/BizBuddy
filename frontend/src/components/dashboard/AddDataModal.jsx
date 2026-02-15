@@ -10,7 +10,7 @@ export default function AddDataModal({ open, onClose }) {
 
   const [loading, setLoading] = useState(false);
 
-  // ESC key close
+  
   useEffect(() => {
     const handleEsc = (e) => {
       if (e.key === "Escape") onClose();

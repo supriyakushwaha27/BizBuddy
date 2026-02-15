@@ -25,7 +25,7 @@ export default function Dashboard() {
         const res = await getDashboardData();
 
         setData(res);
-        setLastSync(new Date());
+        setLastSync(new Date(res.lastSync));
 
         setTimeout(() => setIsUpdating(false), 500);
       } catch (err) {
@@ -43,12 +43,11 @@ export default function Dashboard() {
     load();
 
     // auto refresh every 15 sec
-    interval = setInterval(load, 5000);
+    interval = setInterval(load, 15000);
 
     return () => clearInterval(interval);
   }, []);
 
-  /* ================= LOADING ================= */
   if (!data)
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -56,7 +55,6 @@ export default function Dashboard() {
       </div>
     );
 
-  /* ================= NEW USER (NO SHEETS) ================= */
   if (data?.noSheets) {
     return (
       <DashboardLayout hideAddButton={true}>
@@ -84,7 +82,7 @@ export default function Dashboard() {
     );
   }
 
-  /* ================= DASHBOARD ================= */
+  //DASHBOARD
   return (
     <DashboardLayout>
       {/* LIVE STATUS */}
@@ -103,14 +101,11 @@ export default function Dashboard() {
           isUpdating ? "opacity-70" : "opacity-100"
         }`}
       >
- <StatsCards stats={data.stats} />
+        <StatsCards stats={data.stats} />
 
-<div className="pt-4">
-  <InsightsCharts
-    stats={data.stats}
-    inventory={data.inventory || []}
-  />
-</div>
+        <div className="pt-4">
+          <InsightsCharts stats={data.stats} inventory={data.inventory || []} />
+        </div>
 
         <AlertsPanel alerts={data.alerts || []} />
 

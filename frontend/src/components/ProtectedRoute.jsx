@@ -4,7 +4,6 @@ import { useAuth } from "../context/AuthContext";
 export default function ProtectedRoute({ children }) {
   const { token, loading } = useAuth();
 
-  // ⭐ wait until token loads
   if (loading) return null;
 
   if (!token) return <Navigate to="/signin" />;

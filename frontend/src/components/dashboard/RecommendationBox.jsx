@@ -6,8 +6,8 @@ export default function RecommendationBox({ recommendation }) {
     .filter((line) => line.trim() !== "")
     .map((line) =>
       line
-        .replace(/^\d+\.\s*/, "") // remove numbering
-        .replace(/\*\*/g, "")     // ⭐ remove bold **
+        .replace(/^\d+\.\s*/, "")
+        .replace(/\*\*/g, "")     
     );
 
   return (

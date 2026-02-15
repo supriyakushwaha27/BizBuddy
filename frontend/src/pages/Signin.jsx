@@ -12,13 +12,12 @@ export default function Signin() {
   const { login } = useAuth();
   const navigate = useNavigate();
 
-
   const handleSignin = async () => {
     try {
       const data = await signinUser(form);
 
       login(data.token);
-navigate("/dashboard");
+      navigate("/dashboard");
     } catch {
       alert("Invalid credentials");
     }
@@ -36,18 +35,14 @@ navigate("/dashboard");
             type="email"
             placeholder="Email"
             className="w-full px-4 py-3 rounded-lg bg-slate-900 text-white border border-slate-700"
-            onChange={(e) =>
-              setForm({ ...form, email: e.target.value })
-            }
+            onChange={(e) => setForm({ ...form, email: e.target.value })}
           />
 
           <input
             type="password"
             placeholder="Password"
             className="w-full px-4 py-3 rounded-lg bg-slate-900 text-white border border-slate-700"
-            onChange={(e) =>
-              setForm({ ...form, password: e.target.value })
-            }
+            onChange={(e) => setForm({ ...form, password: e.target.value })}
           />
 
           <button

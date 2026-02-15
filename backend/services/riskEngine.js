@@ -1,7 +1,7 @@
 export function buildDashboard(inventory, payments, staff) {
   const alerts = [];
 
-  // ---------- INVENTORY ALERTS ----------
+  //INVENTORY ALERTS
   inventory.forEach((item) => {
     if (Number(item.Quantity) <= Number(item.MinimumStock)) {
       alerts.push({
@@ -11,7 +11,7 @@ export function buildDashboard(inventory, payments, staff) {
     }
   });
 
-  // ---------- PAYMENT ALERTS ----------
+  //PAYMENT ALERTS
   payments.forEach((p) => {
     if ((p.Status || "").toLowerCase().trim() !== "paid") {
       alerts.push({
@@ -21,29 +21,22 @@ export function buildDashboard(inventory, payments, staff) {
     }
   });
 
-  // ---------- STATS ----------
+  //STATS
   const stats = {
     inventoryCount: inventory.length,
 
-    // ⭐ FIXED (case-insensitive + safe)
     pendingPayments: payments
-      .filter(
-        (p) => (p.Status || "").toLowerCase().trim() !== "paid"
-      )
+      .filter((p) => (p.Status || "").toLowerCase().trim() !== "paid")
       .reduce((sum, p) => sum + Number(p.Amount || 0), 0),
 
     activeStaff: staff.filter(
-      (s) => (s.Active || "").toLowerCase().trim() === "yes"
+      (s) => (s.Active || "").toLowerCase().trim() === "yes",
     ).length,
 
     totalStaff: staff.length,
 
     riskScore:
-      alerts.length > 4
-        ? "High"
-        : alerts.length > 1
-        ? "Medium"
-        : "Low",
+      alerts.length > 4 ? "High" : alerts.length > 1 ? "Medium" : "Low",
   };
 
   return { stats, alerts };

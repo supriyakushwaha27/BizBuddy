@@ -1,15 +1,20 @@
-import Sidebar from "./Sidebar";
 import Topbar from "./Topbar";
+import { useNavigate } from "react-router-dom";
+export default function DashboardLayout({ children, hideAddButton }) {
+  const navigate = useNavigate();
 
-export default function DashboardLayout({ children }) {
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    navigate("/");
+  };
+
   return (
-    <div className="flex h-screen">
-      <Sidebar />
+    <div className="min-h-screen flex flex-col">
+      <Topbar onLogout={handleLogout} hideAddButton={hideAddButton} />
 
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <Topbar />
-        <main className="p-6 overflow-auto">{children}</main>
-      </div>
+      <main className="p-8 space-y-6">
+        {children}
+      </main>
     </div>
   );
 }

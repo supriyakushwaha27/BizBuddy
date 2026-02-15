@@ -1,11 +1,26 @@
-export default function RecommendationBox() {
+export default function RecommendationBox({ recommendation }) {
+  if (!recommendation) return null;
+
+  const lines = recommendation
+    .split("\n")
+    .filter((line) => line.trim() !== "")
+    .map((line) =>
+      line
+        .replace(/^\d+\.\s*/, "") // remove numbering
+        .replace(/\*\*/g, "")     // ⭐ remove bold **
+    );
+
   return (
-    <div className="card-ui mt-4 border-accent/30 bg-accent/10">
-      <h3 className="font-semibold mb-2">🧠 AI Recommendations</h3>
-      <ul className="space-y-1 text-slate-200">
-        <li>• Reorder items marked CRITICAL immediately.</li>
-        <li>• Monitor warning-level inventory daily.</li>
-        <li>• Sync Google Sheet after updates.</li>
+    <div className="card-ui bg-accent/10 py-6 px-6">
+      <h3 className="font-semibold mb-4">🧠 AI Recommendations</h3>
+
+      <ul className="space-y-3">
+        {lines.map((line, i) => (
+          <li key={i} className="text-slate-200 leading-relaxed flex gap-2">
+            <span className="text-accent">•</span>
+            <span>{line}</span>
+          </li>
+        ))}
       </ul>
     </div>
   );
